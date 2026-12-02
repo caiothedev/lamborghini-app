@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import { Roboto } from "next/font/google"
+import localFont from "next/font/local"
 import Header from "@/_components/Header"
+import LayoutWrapper from "./LayoutWrapper"
 import Footer from "@/_components/Footer"
 import { locale, t } from "@/_lib/i18n"
 import "./globals.css"
@@ -8,6 +10,12 @@ import "./globals.css"
 const roboto = Roboto({
     variable: "--font-roboto",
     subsets: ["latin"],
+    display: "swap",
+})
+
+const laMacchina = localFont({
+    src: "../../public/font/La Macchina.ttf",
+    variable: "--font-la-macchina",
     display: "swap",
 })
 
@@ -72,10 +80,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <html lang={locale} className={`${roboto.variable} h-full antialiased`}>
-            <body className="min-h-full flex flex-col pt-(--header-height)">
+        <html lang={locale} className={`${roboto.variable} ${laMacchina.variable} h-full antialiased`}>
+            <body className="min-h-full flex flex-col">
                 <Header />
-                {children}
+                <LayoutWrapper>
+                    {children}
+                </LayoutWrapper>
                 <Footer />
             </body>
         </html>

@@ -7,7 +7,7 @@ interface LogoProps extends SVGProps<SVGSVGElement> {
 }
 
 export default function Logo({
-    size = 200,
+    size = 64,
     fill = "var(--white-text)",
     ...props
 }: LogoProps) {
