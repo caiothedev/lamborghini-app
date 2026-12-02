@@ -1,38 +1,31 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse, type NextRequest } from "next/server"
+import { CALLBACK_PARAM, resolveRouteAccess, sanitizeCallbackUrl } from "@/_lib/routes"
 
-const PUBLIC_ROUTES = [
-    "/",
-    "/login",
-    "/register",
-    "/forgot-password",
-]
+export const ACCESS_TOKEN_COOKIE = "access_token"
 
-const PROTECTED_ROUTES = [
-    "/home",
-    "/dashboard",
-    "/garage",
-    "/profile",
-]
-
-function matchesRoute(pathname: string, routes: string[]) {
-    return routes.some(
-        (route) => pathname === route || pathname.startsWith(`${route}/`)
-    )
-}
-
+// O proxy só confere se o cookie existe para redirecionar rápido, a validação real da sessão acontece no servidor
 export function proxy(request: NextRequest) {
-    const { pathname } = request.nextUrl
+    const { pathname, search } = request.nextUrl
+    const isAuthenticated = Boolean(request.cookies.get(ACCESS_TOKEN_COOKIE)?.value)
 
-    const accessToken = request.cookies.get("access_token")?.value
+    const decision = resolveRouteAccess(pathname, isAuthenticated)
 
-    const isPublicRoute = matchesRoute(pathname, PUBLIC_ROUTES)
-    const isProtectedRoute = matchesRoute(pathname, PROTECTED_ROUTES)
+    if (decision.type === "next") {
+        return NextResponse.next()
+    }
 
-    const isAuthenticated = Boolean(accessToken)
+    const url = request.nextUrl.clone()
+    url.pathname = decision.pathname
+    url.search = ""
+
+    if (decision.callbackUrl) {
+        // Mantém a query string para o usuário voltar exatamente para onde estava
+        url.searchParams.set(CALLBACK_PARAM, sanitizeCallbackUrl(`${decision.callbackUrl}${search}`))
+    }
+
+    return NextResponse.redirect(url)
 }
 
 export const config = {
-    matcher: [
-        "/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)",
-    ],
+    matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
 }

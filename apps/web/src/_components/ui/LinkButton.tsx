@@ -1,16 +1,15 @@
 import Link from "next/link"
-import type { ReactNode } from "react"
+import type { ComponentProps } from "react"
 
-interface LinkButtonProps {
-    href: string
-    children: ReactNode
-    className?: string
-}
+type LinkButtonProps = ComponentProps<typeof Link>
 
-export default function LinkButton({ href, children, className = "" }: LinkButtonProps) {
+export default function LinkButton({ className = "", children, ...props }: LinkButtonProps) {
     return (
-        <Link href={href} className="">
-            Link
+        <Link
+            className={`inline-flex items-center justify-center gap-2 border border-white-text px-6 py-3 text-sm font-semibold uppercase tracking-widest hover:bg-white-background hover:text-black-text transition-fast ${className}`}
+            {...props}
+        >
+            {children}
         </Link>
     )
 }

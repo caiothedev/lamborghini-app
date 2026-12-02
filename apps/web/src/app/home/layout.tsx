@@ -11,8 +11,6 @@ export const metadata: Metadata = {
     },
 }
 
-export default function HomeLayout({ children }: LayoutProps<"/">) {
-    return (
-        {children}
-    )
+export default function HomeLayout({ children }: LayoutProps<"/home">) {
+    return <>{children}</>
 }
