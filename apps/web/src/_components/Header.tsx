@@ -48,7 +48,7 @@ export default function Header() {
                     </button>
                 </div>
                 <div className="w-[33%] flex items-center justify-center">
-                    <Link href="/" aria-label={t("header.home")} className="size-18 p-2 flex items-center justify-center hover:scale-105 active:scale-98 transition-fast">
+                    <Link href="/" aria-label={t("header.home")} className="size-18 p-2 flex items-center justify-center active:scale-98 transition-fast">
                         <Logo />
                     </Link>
                 </div>
