@@ -60,7 +60,7 @@ button {
 }
 
 .title-text {
-    font-family: "Lambo Type", sans-serif;
+    font-family: var(--font-lambo-type), sans-serif;
     letter-spacing: -1.75px;
     text-transform: uppercase;
     font-weight: bold;

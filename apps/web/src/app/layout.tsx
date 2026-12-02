@@ -19,6 +19,13 @@ const laMacchina = localFont({
     display: "swap",
 })
 
+const lamboType = localFont({
+    src: "../../public/font/LamboType.ttf",
+    variable: "--font-lambo-type",
+    weight: "300",
+    display: "swap",
+})
+
 const siteUrl = "https://lamborghini.com"
 
 export const metadata: Metadata = {
@@ -80,7 +87,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <html lang={locale} className={`${roboto.variable} ${laMacchina.variable} h-full antialiased`}>
+        <html lang={locale} className={`${roboto.variable} ${laMacchina.variable} ${lamboType.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col">
                 <Header />
                 <LayoutWrapper>
