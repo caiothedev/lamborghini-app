@@ -73,7 +73,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html lang={locale} className={`${roboto.variable} h-full antialiased`}>
-            <body className="min-h-full flex flex-col">
+            <body className="min-h-full flex flex-col pt-(--header-height)">
                 <Header />
                 {children}
                 <Footer />

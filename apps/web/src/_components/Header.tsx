@@ -3,14 +3,51 @@
 import Link from "next/link"
 import Logo from "./ui/Logo"
 import ProfileAvatar from "./ui/ProfileAvatar"
-import { useState } from "react"
+import { usePathname } from "next/navigation"
+import { useEffect, useRef, useState } from "react"
 import { t } from "@/_lib/i18n"
+
+const HERO_SELECTOR = "[data-hero]"
 
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const [isOverHero, setIsOverHero] = useState(false)
+    const headerRef = useRef<HTMLElement>(null)
+    const pathname = usePathname()
+
+    useEffect(() => {
+        const hero = document.querySelector(HERO_SELECTOR)
+        const headerHeight = headerRef.current?.offsetHeight ?? 0
+
+        if (!hero || typeof IntersectionObserver === "undefined") return
+
+        // Considera a hero "ativa" enquanto alguma parte dela aparece abaixo do header
+        const observer = new IntersectionObserver(
+            ([entry]) => setIsOverHero(entry.isIntersecting),
+            { rootMargin: `-${headerHeight}px 0px 0px 0px`, threshold: 0 },
+        )
+
+        observer.observe(hero)
+
+        // Ao trocar de página o header volta a ser sólido até a nova hero ser observada
+        return () => {
+            observer.disconnect()
+            setIsOverHero(false)
+        }
+    }, [pathname])
+
+    const isTransparent = isOverHero && !isMenuOpen
 
     return (
-        <header className="flex flex-row items-center justify-center">
+        <header
+            ref={headerRef}
+            data-transparent={isTransparent}
+            className={`fixed inset-x-0 top-0 z-50 h-(--header-height) px-4 md:px-8 lg:px-12 flex flex-row items-center justify-center transition-normal ${isTransparent ? "bg-transparent" : "bg-background"}`}
+        >
+            <div
+                aria-hidden="true"
+                className={`absolute inset-0 -z-10 pointer-events-none bg-linear-to-b from-black/60 to-transparent transition-normal ${isTransparent ? "opacity-100" : "opacity-0"}`}
+            />
             <nav className="w-full flex flex-row items-center gap-3 md:gap-5 lg:gap-6">
                 <div className="w-[33%] flex flex-row items-center justify-start">
                     <button

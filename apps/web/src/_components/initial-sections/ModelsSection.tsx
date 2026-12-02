@@ -2,7 +2,7 @@ import Link from "next/link"
 
 export default function ModelsSection() {
     return (
-        <section className="flex flex-col bg-white-background text-black-text">
+        <section className="flex flex-col bg-white-background text-black-text px-4 md:px-8 lg:px-12">
             <div className="flex flex-row items-center justify-between gap-3 md:gap-5">
                 <h2>Modelos</h2>
                 <Link href="/models" className="flex flex-row items-center gap-2 transition-fast">

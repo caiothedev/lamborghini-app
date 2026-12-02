@@ -11,6 +11,7 @@
     --dark-gold: #B18707;
     --success: #00FF00;
     --error: #FF0000;
+    --header-height: 5.5rem;
 }
 
 @theme inline {
@@ -59,7 +60,7 @@ button {
 }
 
 .title-text {
-    letter-spacing: -3px;
+    letter-spacing: -1.75px;
     text-transform: uppercase;
 }
 
