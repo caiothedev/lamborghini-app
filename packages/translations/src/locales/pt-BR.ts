@@ -5,10 +5,39 @@ const ptBR = {
     },
     header: {
         openMenu: "Abrir menu",
+        menu: "Menu",
         closeMenu: "Fechar menu",
         home: "Página inicial",
         search: "Pesquisar",
         customerArea: "Área do cliente",
+    },
+    menu: {
+        label: "Menu principal",
+        primary: {
+            models: "Modelos",
+            dealerships: "Concessionárias",
+            museum: "Museu",
+        },
+        customerArea: {
+            title: "Área do cliente",
+            dashboard: "Painel",
+            garage: "Garagem",
+            profile: "Perfil",
+        },
+        help: {
+            title: "Ajuda",
+            search: "Pesquisar",
+            support: "Suporte",
+            terms: "Termos de uso",
+        },
+    },
+    footer: {
+        label: "Rodapé",
+        tagline: "Superesportivos que desafiam o impossível desde 1963.",
+        discover: "Descubra",
+        backToTop: "Voltar ao topo",
+        copyright: "© {year} Lamborghini. Todos os direitos reservados.",
+        disclaimer: "Projeto de estudo sem vínculo oficial com a Automobili Lamborghini S.p.A.",
     },
     auth: {
         fields: {

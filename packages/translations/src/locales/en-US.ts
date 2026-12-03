@@ -7,10 +7,39 @@ const enUS: Dictionary = {
     },
     header: {
         openMenu: "Open menu",
+        menu: "Menu",
         closeMenu: "Close menu",
         home: "Home page",
         search: "Search",
         customerArea: "Customer area",
+    },
+    menu: {
+        label: "Main menu",
+        primary: {
+            models: "Models",
+            dealerships: "Dealerships",
+            museum: "Museum",
+        },
+        customerArea: {
+            title: "Customer area",
+            dashboard: "Dashboard",
+            garage: "Garage",
+            profile: "Profile",
+        },
+        help: {
+            title: "Help",
+            search: "Search",
+            support: "Support",
+            terms: "Terms of use",
+        },
+    },
+    footer: {
+        label: "Footer",
+        tagline: "Super sports cars that defy the impossible since 1963.",
+        discover: "Discover",
+        backToTop: "Back to top",
+        copyright: "© {year} Lamborghini. All rights reserved.",
+        disclaimer: "Study project with no official affiliation with Automobili Lamborghini S.p.A.",
     },
     auth: {
         fields: {
