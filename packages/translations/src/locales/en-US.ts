@@ -64,10 +64,13 @@ const enUS: Dictionary = {
             signIn: "Sign in",
         },
         logout: "Sign out",
+        loading: "Loading",
         errors: {
             invalidCredentials: "Incorrect email or password",
             emailTaken: "This email is already registered",
             unexpected: "We could not complete this right now. Please try again in a moment.",
+            sessionExpired: "Your session has expired. Sign in again to continue.",
+            network: "We could not reach the server. Check your connection.",
         },
     },
     customerArea: {

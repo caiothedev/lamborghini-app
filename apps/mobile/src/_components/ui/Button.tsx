@@ -1,31 +1,50 @@
-import { Pressable, StyleSheet, Text, type PressableProps } from "react-native"
+import { ActivityIndicator, Pressable, StyleSheet, Text, type PressableProps } from "react-native"
 import { colors } from "@/_constants/theme"
+import { t } from "@/_lib/i18n"
 
 export type ButtonVariant = "primary" | "outline"
 
 interface ButtonProps extends Omit<PressableProps, "children"> {
     label: string
     variant?: ButtonVariant
+    isLoading?: boolean
 }
 
-export default function Button({ label, variant = "primary", disabled, style, ...props }: ButtonProps) {
+export default function Button({
+    label,
+    variant = "primary",
+    isLoading = false,
+    disabled,
+    style,
+    ...props
+}: ButtonProps) {
     const isOutline = variant === "outline"
+    const isDisabled = Boolean(disabled) || isLoading
 
     return (
         <Pressable
             accessibilityRole="button"
-            accessibilityState={{ disabled: Boolean(disabled) }}
-            disabled={disabled}
+            accessibilityLabel={label}
+            accessibilityState={{ disabled: isDisabled, busy: isLoading }}
+            disabled={isDisabled}
             style={(state) => [
                 styles.base,
                 isOutline ? styles.outline : styles.primary,
                 state.pressed && styles.pressed,
-                disabled && styles.disabled,
+                isDisabled && !isLoading && styles.disabled,
                 typeof style === "function" ? style(state) : style,
             ]}
             {...props}
         >
-            <Text style={[styles.label, isOutline ? styles.outlineLabel : styles.primaryLabel]}>{label}</Text>
+            {isLoading ? (
+                <ActivityIndicator
+                    accessibilityLabel={t("auth.loading")}
+                    color={isOutline ? colors.whiteText : colors.blackText}
+                    style={styles.indicator}
+                />
+            ) : (
+                <Text style={[styles.label, isOutline ? styles.outlineLabel : styles.primaryLabel]}>{label}</Text>
+            )}
         </Pressable>
     )
 }
@@ -51,6 +70,9 @@ const styles = StyleSheet.create({
     },
     disabled: {
         opacity: 0.4,
+    },
+    indicator: {
+        height: 17,
     },
     label: {
         fontSize: 14,

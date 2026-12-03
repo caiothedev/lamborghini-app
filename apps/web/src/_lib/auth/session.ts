@@ -2,10 +2,10 @@ import { cookies } from "next/headers"
 import { cache } from "react"
 import { prisma } from "@/_lib/prisma"
 import { ACCESS_TOKEN_COOKIE, SESSION_DURATION_MS } from "./constants"
-import { generateSessionToken, hashSessionToken } from "../prisma"
+import { generateSessionToken, hashSessionToken } from "./token"
 
 // Campos do usuário que podem circular pelas telas, a senha e os segredos nunca saem do banco
-const publicUserSelect = {
+export const publicUserSelect = {
     id: true,
     name: true,
     email: true,
@@ -13,7 +13,8 @@ const publicUserSelect = {
     imageProfile: true,
 } as const
 
-export async function createSession(userId: string) {
+// Grava a sessão no banco e devolve o token original, que só existe neste momento
+export async function issueSession(userId: string) {
     const token = generateSessionToken()
     const expiresAt = new Date(Date.now() + SESSION_DURATION_MS)
 
@@ -22,22 +23,27 @@ export async function createSession(userId: string) {
         select: { id: true },
     })
 
+    return { id: session.id, token, expiresAt }
+}
+
+// Sessão do navegador, o token fica guardado em um cookie httpOnly
+export async function createSession(userId: string) {
+    const session = await issueSession(userId)
+
     const cookieStore = await cookies()
-    cookieStore.set(ACCESS_TOKEN_COOKIE, token, {
+    cookieStore.set(ACCESS_TOKEN_COOKIE, session.token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
         path: "/",
-        expires: expiresAt,
+        expires: session.expiresAt,
     })
 
-    return session
+    return { id: session.id }
 }
 
-// Valida o cookie no banco, o resultado é memorizado durante a renderização da requisição
-export const getCurrentSession = cache(async () => {
-    const cookieStore = await cookies()
-    const token = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value
+// Valida um token recebido do cookie ou do cabeçalho Authorization
+export async function findValidSession(token: string | null | undefined) {
     if (!token) {
         return null
     }
@@ -52,16 +58,12 @@ export const getCurrentSession = cache(async () => {
     }
 
     return { id: session.id, expiresAt: session.expiresAt, user: session.user }
-})
+}
 
-export type CurrentSession = NonNullable<Awaited<ReturnType<typeof getCurrentSession>>>
+export type ValidSession = NonNullable<Awaited<ReturnType<typeof findValidSession>>>
 
-// Remove a sessão do banco e o cookie do navegador, devolve o usuário dono da sessão quando existir
-export async function destroyCurrentSession() {
-    const cookieStore = await cookies()
-    const token = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value
-    cookieStore.delete(ACCESS_TOKEN_COOKIE)
-
+// Remove a sessão ligada ao token e devolve o dono quando ela existir
+export async function revokeSession(token: string | null | undefined) {
     if (!token) {
         return null
     }
@@ -77,4 +79,21 @@ export async function destroyCurrentSession() {
     }
 
     return session
+}
+
+// Valida o cookie no banco, o resultado é memorizado durante a renderização da requisição
+export const getCurrentSession = cache(async () => {
+    const cookieStore = await cookies()
+    return findValidSession(cookieStore.get(ACCESS_TOKEN_COOKIE)?.value)
+})
+
+export type CurrentSession = ValidSession
+
+// Remove a sessão do banco e o cookie do navegador, devolve o usuário dono da sessão quando existir
+export async function destroyCurrentSession() {
+    const cookieStore = await cookies()
+    const token = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value
+    cookieStore.delete(ACCESS_TOKEN_COOKIE)
+
+    return revokeSession(token)
 }

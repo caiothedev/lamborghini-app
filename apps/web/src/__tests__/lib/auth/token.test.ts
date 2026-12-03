@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { generateSessionToken, hashSessionToken } from "@/_lib/prisma"
+import { generateSessionToken, hashSessionToken } from "@/_lib/auth/token"
 
 describe("session tokens", () => {
     it("generates unique url safe tokens", () => {

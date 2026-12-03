@@ -26,4 +26,16 @@ describe("Button", () => {
         expect(onPress).not.toHaveBeenCalled()
         expect(screen.getByRole("button", { name: "Confirm" })).toBeDisabled()
     })
+
+    it("blocks presses and shows a spinner while loading", async () => {
+        const onPress = jest.fn()
+        await render(<Button label="Confirm" onPress={onPress} isLoading />)
+
+        const button = screen.getByRole("button", { name: "Confirm" })
+        await fireEvent.press(button)
+
+        expect(onPress).not.toHaveBeenCalled()
+        expect(button).toBeBusy()
+        expect(screen.queryByText("Confirm")).not.toBeOnTheScreen()
+    })
 })

@@ -14,6 +14,7 @@ How to set up the environment, run the project and send changes.
 nvm use
 npm install
 cp apps/web/.env.example apps/web/.env
+cp apps/mobile/.env.example apps/mobile/.env
 docker compose up -d
 npm run db:migrate --workspace lamborghini-web
 ```

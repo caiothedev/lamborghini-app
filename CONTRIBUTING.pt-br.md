@@ -14,6 +14,7 @@ Como preparar o ambiente, rodar o projeto e enviar alterações.
 nvm use
 npm install
 cp apps/web/.env.example apps/web/.env
+cp apps/mobile/.env.example apps/mobile/.env
 docker compose up -d
 npm run db:migrate --workspace lamborghini-web
 ```

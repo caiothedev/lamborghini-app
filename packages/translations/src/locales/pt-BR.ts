@@ -62,10 +62,13 @@ const ptBR = {
             signIn: "Entrar",
         },
         logout: "Sair",
+        loading: "Carregando",
         errors: {
             invalidCredentials: "E-mail ou senha incorretos",
             emailTaken: "Este e-mail já está cadastrado",
             unexpected: "Não foi possível concluir agora. Tente novamente em instantes.",
+            sessionExpired: "Sua sessão expirou. Entre novamente para continuar.",
+            network: "Não foi possível conectar ao servidor. Verifique sua conexão.",
         },
     },
     customerArea: {
