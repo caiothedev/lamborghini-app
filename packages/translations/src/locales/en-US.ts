@@ -10,6 +10,40 @@ const enUS: Dictionary = {
         closeMenu: "Close menu",
         home: "Home page",
         search: "Search",
+        customerArea: "Customer area",
+    },
+    auth: {
+        fields: {
+            name: "Name",
+            email: "Email",
+            password: "Password",
+            confirmPassword: "Confirm password",
+        },
+        login: {
+            title: "Access your account",
+            description: "Sign in to follow your vehicles, appointments and orders.",
+            submit: "Sign in",
+            forgotPassword: "Forgot my password",
+            noAccount: "Do not have an account yet?",
+            createAccount: "Create account",
+        },
+        register: {
+            title: "Create your account",
+            description: "Sign up to configure, follow and manage your vehicles.",
+            submit: "Create account",
+            hasAccount: "Already have an account?",
+            signIn: "Sign in",
+        },
+        logout: "Sign out",
+        errors: {
+            invalidCredentials: "Incorrect email or password",
+            emailTaken: "This email is already registered",
+            unexpected: "We could not complete this right now. Please try again in a moment.",
+        },
+    },
+    customerArea: {
+        greeting: "Hello, {name}",
+        description: "This is your exclusive space to follow vehicles, appointments and orders.",
     },
     errors: {
         notFound: {

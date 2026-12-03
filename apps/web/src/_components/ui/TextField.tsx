@@ -1,0 +1,31 @@
+import { useId, type InputHTMLAttributes } from "react"
+
+interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "id"> {
+    label: string
+    error?: string
+}
+
+export default function TextField({ label, error, className = "", ...props }: TextFieldProps) {
+    const id = useId()
+    const errorId = `${id}-error`
+
+    return (
+        <div className={`flex flex-col gap-2 ${className}`}>
+            <label htmlFor={id} className="text-xs font-semibold uppercase tracking-widest text-white-text/70">
+                {label}
+            </label>
+            <input
+                id={id}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? errorId : undefined}
+                className={`w-full border-b bg-transparent py-3 text-base text-white-text outline-none transition-fast placeholder:text-white-text/40 focus:border-gold ${error ? "border-error" : "border-white-text/30"}`}
+                {...props}
+            />
+            {error && (
+                <p id={errorId} role="alert" className="text-sm text-error">
+                    {error}
+                </p>
+            )}
+        </div>
+    )
+}

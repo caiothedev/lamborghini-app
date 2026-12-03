@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server"
+import { ACCESS_TOKEN_COOKIE } from "@/_lib/auth/constants"
 import { CALLBACK_PARAM, resolveRouteAccess, sanitizeCallbackUrl } from "@/_lib/routes"
 
-export const ACCESS_TOKEN_COOKIE = "access_token"
+export { ACCESS_TOKEN_COOKIE }
 
 // O proxy só confere se o cookie existe para redirecionar rápido, a validação real da sessão acontece no servidor
 export function proxy(request: NextRequest) {

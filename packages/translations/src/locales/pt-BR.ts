@@ -8,6 +8,40 @@ const ptBR = {
         closeMenu: "Fechar menu",
         home: "Página inicial",
         search: "Pesquisar",
+        customerArea: "Área do cliente",
+    },
+    auth: {
+        fields: {
+            name: "Nome",
+            email: "E-mail",
+            password: "Senha",
+            confirmPassword: "Confirmar senha",
+        },
+        login: {
+            title: "Acesse sua conta",
+            description: "Entre para acompanhar seus veículos, agendamentos e pedidos.",
+            submit: "Entrar",
+            forgotPassword: "Esqueci minha senha",
+            noAccount: "Ainda não tem uma conta?",
+            createAccount: "Criar conta",
+        },
+        register: {
+            title: "Crie sua conta",
+            description: "Cadastre-se para configurar, acompanhar e gerenciar seus veículos.",
+            submit: "Criar conta",
+            hasAccount: "Já tem uma conta?",
+            signIn: "Entrar",
+        },
+        logout: "Sair",
+        errors: {
+            invalidCredentials: "E-mail ou senha incorretos",
+            emailTaken: "Este e-mail já está cadastrado",
+            unexpected: "Não foi possível concluir agora. Tente novamente em instantes.",
+        },
+    },
+    customerArea: {
+        greeting: "Olá, {name}",
+        description: "Este é o seu espaço exclusivo para acompanhar veículos, agendamentos e pedidos.",
     },
     errors: {
         notFound: {
