@@ -23,10 +23,10 @@ export default function Header() {
         if (!hero || typeof IntersectionObserver === "undefined") return
 
         // Considera a hero "ativa" enquanto alguma parte dela aparece abaixo do header
-        const observer = new IntersectionObserver(
-            ([entry]) => setIsOverHero(entry.isIntersecting),
-            { rootMargin: `-${headerHeight}px 0px 0px 0px`, threshold: 0 },
-        )
+        const observer = new IntersectionObserver(([entry]) => setIsOverHero(entry.isIntersecting), {
+            rootMargin: `-${headerHeight}px 0px 0px 0px`,
+            threshold: 0,
+        })
 
         observer.observe(hero)
 
@@ -82,7 +82,11 @@ export default function Header() {
                     </button>
                 </div>
                 <div className="w-[33%] flex items-center justify-center">
-                    <Link href="/" aria-label={t("header.home")} className="size-18 p-2 flex items-center justify-center active:scale-98 transition-fast">
+                    <Link
+                        href="/"
+                        aria-label={t("header.home")}
+                        className="size-18 p-2 flex items-center justify-center active:scale-98 transition-fast"
+                    >
                         <Logo />
                     </Link>
                 </div>

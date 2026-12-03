@@ -20,10 +20,10 @@
   "dependencies": {
     "@lamborghini/translations": "*",
     "@lamborghini/validators": "*",
-    "expo": "~58.0.26",
+    "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
     "expo-linking": "~58.0.17",
-    "expo-router": "~58.0.32",
+    "expo-router": "~58.0.34",
     "expo-status-bar": "~58.0.5",
     "react": "19.3.0",
     "react-native": "0.88.1",
@@ -34,12 +34,13 @@
     "@react-native/jest-preset": "^0.88.1",
     "@testing-library/react-native": "^14.1.0",
     "@types/jest": "^30",
+    "@types/node": "^22.20.7",
     "@types/react": "~19.3.0",
     "eslint": "^9",
     "eslint-config-expo": "~58.0.4",
     "jest": "^30",
     "jest-expo": "~58.0.15",
     "test-renderer": "^1.0.0",
-    "typescript": "^5.9.3"
+    "typescript": "~6.0.3"
   }
 }

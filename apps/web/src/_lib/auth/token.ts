@@ -1,10 +1,11 @@
-import { PrismaClient } from "@prisma/client"
+import { createHash, randomBytes } from "node:crypto"
 
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
+// Token opaco entregue no cookie, 32 bytes aleatórios em base64url (43 caracteres)
+export function generateSessionToken() {
+    return randomBytes(32).toString("base64url")
+}
 
-// Reaproveita a mesma conexão entre os hot reloads do ambiente de desenvolvimento
-export const prisma = globalForPrisma.prisma ?? new PrismaClient()
-
-if (process.env.NODE_ENV !== "production") {
-    globalForPrisma.prisma = prisma
+// Apenas o hash vai para o banco, um vazamento da tabela não expõe sessões válidas
+export function hashSessionToken(token: string) {
+    return createHash("sha256").update(token).digest("hex")
 }

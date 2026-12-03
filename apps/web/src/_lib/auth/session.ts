@@ -2,7 +2,7 @@ import { cookies } from "next/headers"
 import { cache } from "react"
 import { prisma } from "@/_lib/prisma"
 import { ACCESS_TOKEN_COOKIE, SESSION_DURATION_MS } from "./constants"
-import { generateSessionToken, hashSessionToken } from "./token"
+import { generateSessionToken, hashSessionToken } from "../prisma"
 
 // Campos do usuário que podem circular pelas telas, a senha e os segredos nunca saem do banco
 const publicUserSelect = {
