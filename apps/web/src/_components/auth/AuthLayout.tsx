@@ -16,7 +16,7 @@ export default function AuthLayout({ title, description, children, footer }: Aut
                     <p className="text-white-text/70">{description}</p>
                 </div>
                 {children}
-                <div className="flex flex-row flex-wrap items-center gap-2 border-t border-white-text/10 pt-6 text-sm">
+                <div className="flex flex-row flex-wrap items-center gap-1 border-t border-white-text/10 pt-6 text-sm">
                     {footer}
                 </div>
             </div>
