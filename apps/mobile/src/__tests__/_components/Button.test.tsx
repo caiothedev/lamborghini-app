@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react-native"
-import Button from "./Button"
+import Button from "../../_components/ui/Button"
 
 describe("Button", () => {
     it("renders the label", async () => {

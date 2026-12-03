@@ -7,6 +7,13 @@ const mocks = vi.hoisted(() => ({
     createSession: vi.fn(),
     destroyCurrentSession: vi.fn(),
     recordAudit: vi.fn(),
+    requestPasswordReset: vi.fn(),
+    resetPassword: vi.fn(),
+}))
+
+vi.mock("@/_lib/auth/password-reset", () => ({
+    requestPasswordReset: mocks.requestPasswordReset,
+    resetPassword: mocks.resetPassword,
 }))
 
 vi.mock("@/_lib/prisma", () => ({
@@ -34,7 +41,7 @@ vi.mock("next/navigation", () => ({
     },
 }))
 
-const { login, logout, register } = await import("@/_lib/auth/actions")
+const { forgotPassword, login, logout, register, resetPassword } = await import("@/_lib/auth/actions")
 
 function form(values: Record<string, string>) {
     const formData = new FormData()
@@ -169,5 +176,35 @@ describe("logout", () => {
         await expect(logout()).rejects.toThrow("REDIRECT:/")
 
         expect(mocks.recordAudit).not.toHaveBeenCalled()
+    })
+})
+
+describe("forgotPassword", () => {
+    it("forwards the typed email to the reset request", async () => {
+        mocks.requestPasswordReset.mockResolvedValue({ formSuccess: "auth.forgotPassword.success" })
+
+        const state = await forgotPassword({}, form({ email: "driver@example.com" }))
+
+        expect(mocks.requestPasswordReset).toHaveBeenCalledWith({ email: "driver@example.com" })
+        expect(state).toEqual({ formSuccess: "auth.forgotPassword.success" })
+    })
+})
+
+describe("resetPassword", () => {
+    const values = { token: "reset-token", password: "Revuelto2023", confirmPassword: "Revuelto2023" }
+
+    it("returns the error state when the reset fails", async () => {
+        mocks.resetPassword.mockResolvedValue({ ok: false, error: { formError: "auth.errors.invalidResetToken" } })
+
+        const state = await resetPassword({}, form(values))
+
+        expect(mocks.resetPassword).toHaveBeenCalledWith(values)
+        expect(state).toEqual({ formError: "auth.errors.invalidResetToken" })
+    })
+
+    it("redirects to login with a notice after the password changes", async () => {
+        mocks.resetPassword.mockResolvedValue({ ok: true, userId: "user-1" })
+
+        await expect(resetPassword({}, form(values))).rejects.toThrow("REDIRECT:/login?reset=1")
     })
 })

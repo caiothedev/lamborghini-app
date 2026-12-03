@@ -52,6 +52,19 @@ export const forgotPasswordSchema = z.object({
     email: emailSchema,
 })
 
+// O token chega no link enviado por e-mail, aqui só garantimos que ele veio preenchido
+export const resetPasswordSchema = z
+    .object({
+        token: z.string({ error: messages.required }).trim().min(1, { error: messages.required }),
+        password: passwordSchema,
+        confirmPassword: z.string({ error: messages.required }),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+        error: messages.passwordMismatch,
+        path: ["confirmPassword"],
+    })
+
 export type LoginInput = z.infer<typeof loginSchema>
 export type RegisterInput = z.infer<typeof registerSchema>
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>

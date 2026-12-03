@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import AuthLayout from "@/_components/auth/AuthLayout"
+import FormMessage from "@/_components/auth/FormMessage"
 import LoginForm from "@/_components/auth/LoginForm"
+import { PASSWORD_RESET_NOTICE_PARAM } from "@/_lib/auth/constants"
 import { t } from "@/_lib/i18n"
 import { CALLBACK_PARAM, sanitizeCallbackUrl } from "@/_lib/routes"
 
@@ -10,8 +12,10 @@ export const metadata: Metadata = {
 }
 
 export default async function Login({ searchParams }: PageProps<"/login">) {
-    const callback = (await searchParams)[CALLBACK_PARAM]
+    const params = await searchParams
+    const callback = params[CALLBACK_PARAM]
     const callbackUrl = typeof callback === "string" ? sanitizeCallbackUrl(callback) : undefined
+    const passwordWasReset = params[PASSWORD_RESET_NOTICE_PARAM] === "1"
 
     return (
         <AuthLayout
@@ -35,6 +39,7 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
                 </>
             }
         >
+            {passwordWasReset && <FormMessage variant="success" message={t("auth.resetPassword.success")} />}
             <LoginForm callbackUrl={callbackUrl} />
         </AuthLayout>
     )

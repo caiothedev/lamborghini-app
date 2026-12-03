@@ -61,6 +61,24 @@ const ptBR = {
             hasAccount: "Já tem uma conta?",
             signIn: "Entrar",
         },
+        forgotPassword: {
+            title: "Recupere sua senha",
+            description: "Informe o e-mail da sua conta e enviaremos um link para criar uma nova senha.",
+            submit: "Enviar link",
+            success: "Se houver uma conta com este e-mail, você receberá um link para redefinir a senha em instantes.",
+            rememberedPassword: "Lembrou a senha?",
+            backToLogin: "Voltar para o login",
+        },
+        resetPassword: {
+            title: "Crie uma nova senha",
+            description: "Escolha uma senha forte que você ainda não tenha usado nesta conta.",
+            submit: "Salvar nova senha",
+            success: "Senha alterada com sucesso. Entre com a nova senha para continuar.",
+            invalidTitle: "Link inválido",
+            invalidDescription:
+                "Este link de redefinição expirou ou já foi utilizado. Solicite um novo para continuar.",
+            requestNewLink: "Solicitar novo link",
+        },
         logout: "Sair",
         loading: "Carregando",
         errors: {
@@ -68,6 +86,7 @@ const ptBR = {
             emailTaken: "Este e-mail já está cadastrado",
             unexpected: "Não foi possível concluir agora. Tente novamente em instantes.",
             sessionExpired: "Sua sessão expirou. Entre novamente para continuar.",
+            invalidResetToken: "Este link de redefinição expirou ou já foi utilizado. Solicite um novo.",
             network: "Não foi possível conectar ao servidor. Verifique sua conexão.",
         },
     },

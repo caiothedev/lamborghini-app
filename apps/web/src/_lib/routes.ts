@@ -1,5 +1,5 @@
 // Rotas acessíveis apenas para visitantes, usuários logados são enviados para a área do cliente
-export const AUTH_ROUTES = ["/login", "/register", "/forgot-password"]
+export const AUTH_ROUTES = ["/login", "/register", "/forgot-password", "/reset-password"]
 
 // Rotas que exigem autenticação
 export const PROTECTED_ROUTES = ["/home"]

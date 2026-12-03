@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { forgotPasswordSchema, loginSchema, passwordSchema, registerSchema } from "./auth"
+import { forgotPasswordSchema, loginSchema, passwordSchema, registerSchema, resetPasswordSchema } from "./auth"
 import { validationMessages } from "./messages"
 
 // Retorna as mensagens de erro de um campo específico
@@ -81,5 +81,32 @@ describe("forgotPasswordSchema", () => {
     it("requires a valid email", () => {
         expect(forgotPasswordSchema.safeParse({ email: "driver@example.com" }).success).toBe(true)
         expect(forgotPasswordSchema.safeParse({ email: "driver" }).success).toBe(false)
+    })
+})
+
+describe("resetPasswordSchema", () => {
+    const validReset = { token: "reset-token", password: "Revuelto2023", confirmPassword: "Revuelto2023" }
+
+    it("accepts a token with a strong password", () => {
+        expect(resetPasswordSchema.safeParse(validReset).success).toBe(true)
+    })
+
+    it("requires the token", () => {
+        const result = resetPasswordSchema.safeParse({ ...validReset, token: "  " })
+        expect(errorsFor(result, "token")).toEqual([validationMessages.required])
+    })
+
+    it("applies the password strength rules", () => {
+        const result = resetPasswordSchema.safeParse({
+            ...validReset,
+            password: "revuelto",
+            confirmPassword: "revuelto",
+        })
+        expect(errorsFor(result, "password")).toContain(validationMessages.passwordUppercase)
+    })
+
+    it("reports mismatched passwords on the confirmation field", () => {
+        const result = resetPasswordSchema.safeParse({ ...validReset, confirmPassword: "Revuelto2024" })
+        expect(errorsFor(result, "confirmPassword")).toEqual([validationMessages.passwordMismatch])
     })
 })

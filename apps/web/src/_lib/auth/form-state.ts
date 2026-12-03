@@ -6,6 +6,8 @@ export interface AuthFormState {
     // Cada erro é uma chave de tradução, quem exibe traduz com o locale da tela
     fieldErrors?: Partial<Record<AuthField, TranslationKey>>
     formError?: TranslationKey
+    // Mensagem de sucesso exibida no lugar do formulário
+    formSuccess?: TranslationKey
     // Valores devolvidos para o formulário não perder o que foi digitado, senhas nunca voltam
     values?: Partial<Record<"name" | "email", string>>
 }

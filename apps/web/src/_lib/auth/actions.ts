@@ -2,8 +2,10 @@
 
 import { redirect } from "next/navigation"
 import { recordAudit } from "@/_lib/audit"
-import { AUTHENTICATED_HOME_ROUTE, CALLBACK_PARAM, sanitizeCallbackUrl } from "@/_lib/routes"
+import { AUTHENTICATED_HOME_ROUTE, CALLBACK_PARAM, LOGIN_ROUTE, sanitizeCallbackUrl } from "@/_lib/routes"
+import { PASSWORD_RESET_NOTICE_PARAM, RESET_TOKEN_PARAM } from "./constants"
 import { readText, type AuthFormState } from "./form-state"
+import { requestPasswordReset, resetPassword as applyPasswordReset } from "./password-reset"
 import { authenticate, createAccount } from "./service"
 import { createSession, destroyCurrentSession } from "./session"
 
@@ -64,4 +66,22 @@ export async function logout() {
     }
 
     redirect("/")
+}
+
+export async function forgotPassword(_previous: AuthFormState, formData: FormData): Promise<AuthFormState> {
+    return requestPasswordReset({ email: readText(formData, "email") })
+}
+
+export async function resetPassword(_previous: AuthFormState, formData: FormData): Promise<AuthFormState> {
+    const result = await applyPasswordReset({
+        token: readText(formData, RESET_TOKEN_PARAM),
+        password: readText(formData, "password"),
+        confirmPassword: readText(formData, "confirmPassword"),
+    })
+
+    if (!result.ok) {
+        return result.error
+    }
+
+    redirect(`${LOGIN_ROUTE}?${PASSWORD_RESET_NOTICE_PARAM}=1`)
 }
