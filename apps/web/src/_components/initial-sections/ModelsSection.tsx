@@ -17,7 +17,7 @@ export default function ModelsSection() {
                 <div className="flex flex-col"> {/* essa div pode se mover, o restante é fixo */}
                     <div className="flex flex-col items-center gap-4">
                         <Image
-                            src=""
+                            src="/models/center-light/"
                             alt="Logo do modelo"
                             width={0} height={0}
                             className=""
