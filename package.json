@@ -13,7 +13,7 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "turbo run dev --parallel",
+    "dev": "turbo run dev",
     "dev:web": "turbo run dev --filter=lamborghini-web",
     "dev:mobile": "turbo run dev --filter=lamborghini-mobile",
     "build": "turbo run build",
@@ -32,7 +32,6 @@
   "overrides": {
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "expo": "58.1.1",
     "@prisma/config": {
       "effect": "^3.22.5",
       "deepmerge-ts": "^8.0.2"

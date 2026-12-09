@@ -1,5 +1,3 @@
 export default function Garage() {
-    return (
-        <main></main>
-    )
+    return <main></main>
 }

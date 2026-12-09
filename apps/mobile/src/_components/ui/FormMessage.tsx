@@ -1,18 +1,25 @@
 import { StyleSheet, Text, View } from "react-native"
 import { colors } from "@/_constants/theme"
 
+type FormMessageVariant = "error" | "success"
+
 interface FormMessageProps {
     message?: string
+    variant?: FormMessageVariant
 }
 
-// Erro geral do formulário, como credenciais inválidas ou falha de conexão
-export default function FormMessage({ message }: FormMessageProps) {
+// Mensagem geral do formulário, como credenciais inválidas, falha de conexão ou confirmação de envio
+export default function FormMessage({ message, variant = "error" }: FormMessageProps) {
     if (!message) {
         return null
     }
 
     return (
-        <View accessibilityRole="alert" style={styles.container}>
+        <View
+            accessibilityRole={variant === "error" ? "alert" : "summary"}
+            accessibilityLiveRegion="polite"
+            style={[styles.container, variant === "success" && styles.success]}
+        >
             <Text style={styles.text}>{message}</Text>
         </View>
     )
@@ -25,6 +32,9 @@ const styles = StyleSheet.create({
         backgroundColor: colors.foreground,
         paddingVertical: 12,
         paddingHorizontal: 16,
+    },
+    success: {
+        borderLeftColor: colors.gold,
     },
     text: {
         color: colors.whiteText,

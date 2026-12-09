@@ -1,5 +1,3 @@
 export default function Dealerships() {
-    return (
-        <main></main>
-    )
+    return <main></main>
 }

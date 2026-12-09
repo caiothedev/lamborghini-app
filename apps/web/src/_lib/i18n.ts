@@ -11,3 +11,12 @@ const numberFormatter = new Intl.NumberFormat(locale)
 export function formatNumber(value: number) {
     return numberFormatter.format(value)
 }
+
+// Data e hora por extenso no fuso informado, usado para mostrar o horário local da concessionária
+export function formatDateTime(date: Date | string, timeZone?: string) {
+    return new Intl.DateTimeFormat(locale, { dateStyle: "full", timeStyle: "short", timeZone }).format(new Date(date))
+}
+
+export function formatDate(date: Date | string, timeZone?: string) {
+    return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone }).format(new Date(date))
+}

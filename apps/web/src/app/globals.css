@@ -4,15 +4,15 @@
     --background: #050505;
     --foreground: #111111;
     --middleground: #171717;
-    --white-background: #FFFFFF;
+    --white-background: #ffffff;
     --white-foreground: #d6d6d6;
     --black-text: #000000;
-    --white-text: #FFFFFF;
+    --white-text: #ffffff;
     --white-subtext: #a4a4a4;
-    --gold: #FFC000;
-    --dark-gold: #B18707;
-    --success: #00FF00;
-    --error: #FF0000;
+    --gold: #ffc000;
+    --dark-gold: #b18707;
+    --success: #00ff00;
+    --error: #ff0000;
     --header-height: 5.5rem;
 }
 

@@ -11,6 +11,7 @@ O objetivo é reproduzir e expandir a experiência digital de uma fabricante aut
 ## Funcionalidades
 
 ### Website
+
 **Showroom digital:** páginas de apresentação dos modelos, especificações técnicas, imagens e informações dos veículos.
 **Personalização de veículos:** configurador interativo para customizar modelos, cores da carroceria, rodas, bancos, acabamentos e outros componentes, com visualização das alterações em tempo real.
 **Pedidos personalizados:** possibilidade de configurar um veículo de acordo com as preferências do cliente e enviar uma solicitação de pedido.
@@ -20,6 +21,7 @@ O objetivo é reproduzir e expandir a experiência digital de uma fabricante aut
 **Agendamento de serviços:** agendamento de revisões e manutenções.
 
 ### Aplicativo Mobile
+
 **Autenticação:** login e gerenciamento da conta do cliente.
 **Garagem digital:** acompanhamento dos veículos vinculados à conta.
 **Monitoramento:** consulta de informações e quilometragem dos veículos.

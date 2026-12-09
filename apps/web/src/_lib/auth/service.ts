@@ -3,10 +3,11 @@ import { loginSchema, registerSchema } from "@lamborghini/validators"
 import { recordAudit } from "@/_lib/audit"
 import { prisma } from "@/_lib/prisma"
 import { toFieldErrors, type AuthFormState } from "./form-state"
+import { sendEmailVerification } from "./email-verification"
 import { getDummyHash, hashPassword, verifyPassword } from "./password"
 
 // Resultado compartilhado entre as server actions do site e a API do app mobile
-export type AuthResult = { ok: true; userId: string } | { ok: false; error: AuthFormState }
+export type AuthResult = { ok: true; userId: string; twoFactorEnabled: boolean } | { ok: false; error: AuthFormState }
 
 export interface LoginValues {
     email?: string
@@ -30,7 +31,7 @@ export async function authenticate(values: LoginValues): Promise<AuthResult> {
 
     const user = await prisma.user.findUnique({
         where: { email: parsed.data.email },
-        select: { id: true, password: true },
+        select: { id: true, password: true, twoFactorEnabled: true },
     })
 
     // Sempre compara um hash, mesmo sem usuário, para não revelar quais e-mails existem pelo tempo de resposta
@@ -50,7 +51,7 @@ export async function authenticate(values: LoginValues): Promise<AuthResult> {
         }
     }
 
-    return { ok: true, userId: user.id }
+    return { ok: true, userId: user.id, twoFactorEnabled: user.twoFactorEnabled }
 }
 
 export async function createAccount(values: RegisterValues): Promise<AuthResult> {
@@ -89,5 +90,10 @@ export async function createAccount(values: RegisterValues): Promise<AuthResult>
 
     await recordAudit({ action: "CREATE", category: "ACCOUNT", userId, entity: "User", entityId: userId })
 
-    return { ok: true, userId }
+    // Uma falha no envio não impede o cadastro, o link pode ser reenviado pelo perfil
+    await sendEmailVerification(userId).catch((error: unknown) => {
+        console.error("Failed to send email verification", error)
+    })
+
+    return { ok: true, userId, twoFactorEnabled: false }
 }

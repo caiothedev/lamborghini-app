@@ -1,5 +1,3 @@
 export default function Museum() {
-    return (
-        <main></main>
-    )
+    return <main></main>
 }

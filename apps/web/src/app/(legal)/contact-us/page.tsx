@@ -1,5 +1,3 @@
 export default function ContactUs() {
-    return (
-        <main></main>
-    )
+    return <main></main>
 }

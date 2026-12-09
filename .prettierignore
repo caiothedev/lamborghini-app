@@ -6,4 +6,6 @@ coverage
 dist
 build
 package-lock.json
-*.md
+*.mdtest-results
+playwright-report
+blob-report

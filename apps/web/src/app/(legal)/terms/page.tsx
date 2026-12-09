@@ -1,5 +1,3 @@
 export default function Terms() {
-    return (
-        <main></main>
-    )
+    return <main></main>
 }

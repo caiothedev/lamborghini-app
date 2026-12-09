@@ -11,6 +11,7 @@ The goal is to replicate and expand upon the digital experience of a luxury auto
 ## Features
 
 ### Website
+
 **Digital Showroom:** Pages showcasing vehicle models, including technical specifications, images, and detailed information.
 **Vehicle Customization:** An interactive configurator for personalizing models—selecting body colors, wheels, seats, interior finishes, and other components—with real-time visualization of changes.
 **Custom Orders:** The ability to configure a vehicle according to personal preferences and submit an order request.
@@ -20,6 +21,7 @@ The goal is to replicate and expand upon the digital experience of a luxury auto
 **Service Scheduling:** Booking appointments for inspections and maintenance.
 
 ### Mobile App
+
 **Authentication:** Login and customer account management.
 **Digital Garage:** Tracking vehicles linked to the user's account.
 **Monitoring:** Accessing vehicle information and mileage.

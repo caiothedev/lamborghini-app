@@ -1,5 +1,3 @@
 export default function Models() {
-    return (
-        <main></main>
-    )
+    return <main></main>
 }

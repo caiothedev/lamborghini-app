@@ -31,9 +31,9 @@ describe("catalog data", () => {
     it("builds image paths from the slugs", () => {
         expect(getFamily("urus").images).toEqual({
             wordmark: "/models/wordmark/urus.png",
-            showcase: "/models/family/urus.png",
+            showcase: "/models/family/urus.webp",
         })
-        expect(getModel("revuelto-sv").images.configure).toBe("/models/configure/revuelto-sv.png")
+        expect(getModel("revuelto-sv").images.configure).toBe("/models/configure/revuelto-sv.webp")
     })
 
     it("capitalizes family names", () => {

@@ -12,6 +12,10 @@ export const validationMessages = {
     passwordLowercase: "validation.password.lowercase",
     passwordNumber: "validation.password.number",
     passwordMismatch: "validation.password.mismatch",
+    dateInvalid: "validation.date.invalid",
+    timeInvalid: "validation.time.invalid",
+    notesTooLong: "validation.notes.tooLong",
+    totpInvalid: "validation.totp.invalid",
 } as const satisfies Record<string, TranslationKey>
 
 export type ValidationMessage = (typeof validationMessages)[keyof typeof validationMessages]

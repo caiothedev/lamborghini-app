@@ -8,8 +8,10 @@ import { SafeAreaProvider } from "react-native-safe-area-context"
 import { colors, fonts } from "@/_constants/theme"
 import { AuthProvider, useAuth } from "@/_contexts/AuthContext"
 import { t } from "@/_lib/i18n"
+import { configureNotificationHandler } from "@/_lib/notifications"
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined)
+configureNotificationHandler()
 
 const fontAssets = {
     [fonts.display]: require("../../assets/fonts/LamboType.ttf"),

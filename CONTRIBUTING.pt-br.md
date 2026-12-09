@@ -17,29 +17,34 @@ cp apps/web/.env.example apps/web/.env
 cp apps/mobile/.env.example apps/mobile/.env
 docker compose up -d
 npm run db:migrate --workspace lamborghini-web
+npm run db:seed --workspace lamborghini-web
 ```
 
 O `npm install` também executa o `prisma generate` da aplicação web.
 
+O seed cria concessionárias, eventos e uma conta de demonstração (`demo@lamborghini.dev` / `Lamborghini2026`) com dois veículos. Em produção, defina `AUTH_SECRET` no `.env` (gere com `openssl rand -base64 32`).
+
 ## Comandos
 
-| Comando | Descrição |
-| --- | --- |
-| `npm run dev` | Roda web e mobile em paralelo |
-| `npm run dev:web` | Roda apenas o web em `http://localhost:3000` |
-| `npm run dev:mobile` | Roda apenas o servidor do Expo |
-| `npm run lint` | Lint em todos os workspaces |
-| `npm run typecheck` | Checagem de tipos em todos os workspaces |
-| `npm run test` | Roda todas as suítes de teste |
-| `npm run test:coverage` | Roda os testes com relatório de cobertura |
-| `npm run build` | Build de todos os workspaces |
-| `npm run format` | Formata o código com o Prettier |
+| Comando                                        | Descrição                                    |
+| ---------------------------------------------- | -------------------------------------------- |
+| `npm run dev`                                  | Roda web e mobile em paralelo                |
+| `npm run dev:web`                              | Roda apenas o web em `http://localhost:3000` |
+| `npm run dev:mobile`                           | Roda apenas o servidor do Expo               |
+| `npm run lint`                                 | Lint em todos os workspaces                  |
+| `npm run typecheck`                            | Checagem de tipos em todos os workspaces     |
+| `npm run test`                                 | Roda todas as suítes de teste                |
+| `npm run test:coverage`                        | Roda os testes com relatório de cobertura    |
+| `npm run build`                                | Build de todos os workspaces                 |
+| `npm run format`                               | Formata o código com o Prettier              |
+| `npm run test:e2e --workspace lamborghini-web` | Roda os testes E2E com Playwright            |
 
 ## Testes
 
 - Web e pacotes usam **Vitest** (`*.test.ts` / `*.test.tsx` ao lado do código, ou em `src/__tests__` no app web).
 - O mobile usa **Jest** com `jest-expo` e Testing Library. Os testes do mobile ficam em `src/__tests__` ou ao lado dos componentes, nunca dentro de `src/app` (todo arquivo ali vira uma rota).
 - Descrições de testes em inglês e comentários em português.
+- Os testes E2E ficam em `apps/web/e2e` e usam **Playwright**. Rode as migrations e o seed antes. Localmente o servidor de desenvolvimento sobe sozinho na porta `3100` (ou reaproveita um já aberto). Para instalar o navegador: `npx playwright install chromium`.
 
 ## Banco de dados
 
