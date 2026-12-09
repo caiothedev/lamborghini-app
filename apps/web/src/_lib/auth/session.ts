@@ -1,7 +1,8 @@
 import { cookies } from "next/headers"
+import { redirect } from "next/navigation"
 import { cache } from "react"
 import { prisma } from "@/_lib/prisma"
-import { ACCESS_TOKEN_COOKIE, SESSION_DURATION_MS } from "./constants"
+import { ACCESS_TOKEN_COOKIE, SESSION_DURATION_MS, SESSION_EXPIRED_ROUTE } from "./constants"
 import { generateSessionToken, hashSessionToken } from "./token"
 
 // Campos do usuário que podem circular pelas telas, a senha e os segredos nunca saem do banco
@@ -88,6 +89,17 @@ export const getCurrentSession = cache(async () => {
 })
 
 export type CurrentSession = ValidSession
+
+// Exige uma sessão válida e redireciona quando não houver.
+// Layouts e páginas renderizam em paralelo no Next, então cada página protegida chama esta função
+// em vez de confiar só no layout. O cache acima garante uma única consulta ao banco por requisição.
+export async function requireSession(): Promise<CurrentSession> {
+    const session = await getCurrentSession()
+    if (!session) {
+        redirect(SESSION_EXPIRED_ROUTE)
+    }
+    return session
+}
 
 // Remove a sessão do banco e o cookie do navegador, devolve o usuário dono da sessão quando existir
 export async function destroyCurrentSession() {

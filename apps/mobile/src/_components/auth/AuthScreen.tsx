@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
-import { colors } from "@/_constants/theme"
+import { colors, fonts } from "@/_constants/theme"
 import { t } from "@/_lib/i18n"
 
 interface AuthScreenProps {
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
         color: colors.whiteText,
         fontSize: 40,
         lineHeight: 40,
-        fontWeight: "700",
+        fontWeight: fonts.display,
         letterSpacing: -1,
         textTransform: "uppercase",
     },

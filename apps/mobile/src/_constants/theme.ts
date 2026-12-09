@@ -13,3 +13,8 @@ export const colors = {
 } as const
 
 export type ColorToken = keyof typeof colors
+
+export const fonts = {
+    display: "LamboType",
+    accent: "LaMacchina",
+} as const

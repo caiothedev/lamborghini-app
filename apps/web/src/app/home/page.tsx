@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
-import { redirect } from "next/navigation"
 import LogoutButton from "@/_components/auth/LogoutButton"
-import { SESSION_EXPIRED_ROUTE } from "@/_lib/auth/constants"
-import { getCurrentSession } from "@/_lib/auth/session"
+import { requireSession } from "@/_lib/auth/session"
 import { t } from "@/_lib/i18n"
 
 export const metadata: Metadata = {
@@ -10,10 +8,7 @@ export const metadata: Metadata = {
 }
 
 export default async function Home() {
-    const session = await getCurrentSession()
-    if (!session) {
-        redirect(SESSION_EXPIRED_ROUTE)
-    }
+    const session = await requireSession()
 
     return (
         <main className="flex flex-1 flex-col gap-10 px-4 py-12 md:px-8 md:py-20 lg:px-12">

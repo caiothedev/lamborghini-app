@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 import Button from "@/_components/ui/Button"
-import { colors } from "@/_constants/theme"
+import { colors, fonts } from "@/_constants/theme"
 import { useAuth } from "@/_contexts/AuthContext"
 import { t } from "@/_lib/i18n"
 
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
         color: colors.whiteText,
         fontSize: 40,
         lineHeight: 40,
-        fontWeight: "700",
+        fontFamily: fonts.display,
         letterSpacing: -1,
         textTransform: "uppercase",
     },

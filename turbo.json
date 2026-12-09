@@ -9,7 +9,7 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "env": ["DATABASE_URL"],
+      "env": ["DATABASE_URL", "APPLE_TEAM_ID", "ANDROID_SHA256_CERT_FINGERPRINTS"],
       "outputs": [
         ".next/**",
         "!.next/cache/**",

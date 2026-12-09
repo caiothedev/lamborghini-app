@@ -1,10 +1,20 @@
+import { useFonts } from "expo-font"
 import { Stack } from "expo-router"
+import * as SplashScreen from "expo-splash-screen"
 import { StatusBar } from "expo-status-bar"
+import { useEffect } from "react"
 import { ActivityIndicator, StyleSheet, View } from "react-native"
 import { SafeAreaProvider } from "react-native-safe-area-context"
-import { colors } from "@/_constants/theme"
+import { colors, fonts } from "@/_constants/theme"
 import { AuthProvider, useAuth } from "@/_contexts/AuthContext"
 import { t } from "@/_lib/i18n"
+
+SplashScreen.preventAutoHideAsync().catch(() => undefined)
+
+const fontAssets = {
+    [fonts.display]: require("../../assets/fonts/LamboType.ttf"),
+    [fonts.accent]: require("../../assets/fonts/LaMacchina.ttf"),
+}
 
 function RootNavigator() {
     const { status } = useAuth()
@@ -30,6 +40,20 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
+    const [fontsLoaded, fontError] = useFonts(fontAssets)
+    // Uma falha ao carregar as fontes não pode travar o app, as telas seguem com a fonte do sistema
+    const isReady = fontsLoaded || fontError !== null
+
+    useEffect(() => {
+        if (isReady) {
+            SplashScreen.hideAsync().catch(() => undefined)
+        }
+    }, [isReady])
+
+    if (!isReady) {
+        return null
+    }
+
     return (
         <SafeAreaProvider>
             <AuthProvider>

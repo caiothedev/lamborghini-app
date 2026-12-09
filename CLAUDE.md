@@ -8,8 +8,8 @@ General agent and design rules are imported below and remain the source of truth
 
 ---
 
-@AGENTS.md [AGENTS](./AGENTS.md)
-@DESIGN.md [DESIGN](./DESIGN.md)
+@AGENTS.en.md [AGENTS](./AGENTS.en.md)
+@DESIGN.en.md [DESIGN](./DESIGN.en.md)
 @CONTRIBUTING.md [CONTRIBUTING](./CONTRIBUTING.md)
 @README.md [README](./README.md)
 @docs/README.md [DOCUMENTATION](./docs/README.md)
