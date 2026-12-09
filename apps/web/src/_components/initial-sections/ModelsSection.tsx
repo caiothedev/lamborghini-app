@@ -1,8 +1,9 @@
 import Link from "next/link"
+import Image from "next/image"
 
 export default function ModelsSection() {
     return (
-        <section className="flex flex-col bg-white-background text-black-text px-4 md:px-8 lg:px-12 py-8 md:py-10">
+        <section id="models" className="flex flex-col bg-white-background text-black-text px-4 md:px-8 lg:px-12 py-8 md:py-10">
             <div className="flex flex-row items-center justify-between gap-3 md:gap-5">
                 <h2 className="title-text text-4xl">Modelos</h2>
                 <Link href="/models" className="flex flex-row items-center gap-2 transition-fast">
@@ -13,8 +14,24 @@ export default function ModelsSection() {
                 </Link>
             </div>
             <div>
-                <div className="flex flex-col">
-                    <div>car image</div>
+                <div className="flex flex-col"> {/* essa div pode se mover, o restante é fixo */}
+                    <div className="flex flex-col items-center gap-4">
+                        <Image
+                            src=""
+                            alt="Logo do modelo"
+                            width={0} height={0}
+                            className=""
+                            draggable="false"
+                        />
+                        <h2 className="title-text text-5xl">NOME DO MODELO</h2>
+                        <Image
+                            src=""
+                            alt=""
+                            width={0} height={0}
+                            className=""
+                            draggable="false"
+                        />
+                    </div>
                     <div className="flex flex-col">
                         <div className="flex flex-row gap-2">
                         </div>
@@ -23,7 +40,7 @@ export default function ModelsSection() {
                     </div>
                 </div>
                 <div>
-                    <p className="text-sm text-center">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                    <p className="text-sm text-center">texto unico para cada modelo, ao passar o modelo, trocar o texto</p>
                 </div>
             </div>
         </section>
