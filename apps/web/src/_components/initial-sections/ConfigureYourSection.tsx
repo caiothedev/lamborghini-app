@@ -3,48 +3,11 @@
 import Link from "next/link"
 import Image from "next/image"
 import { useState } from "react"
-
-const MODELS = [
-    {
-        id: "1",
-        name: "Temerario Spyder",
-        image: "temerario-spyder.webp",
-        href: "temerario-spyder",
-    },
-    {
-        id: "2",
-        name: "Temerario",
-        image: "temerario.webp",
-        href: "temerario",
-    },
-    {
-        id: "3",
-        name: "Revuelto SV",
-        image: "revuelto-sv.webp",
-        href: "revuelto-sv",
-    },
-    {
-        id: "4",
-        name: "Revuelto",
-        image: "revuelto.webp",
-        href: "revuelto",
-    },
-    {
-        id: "5",
-        name: "Urus SE Performante",
-        image: "urus-se-performante.webp",
-        href: "urus-se-performante",
-    },
-    {
-        id: "6",
-        name: "Urus SE",
-        image: "urus-se.webp",
-        href: "urus-se",
-    },
-] as const
+import { MODELS, type VehicleModel } from "@lamborghini/catalog"
+import { configuratorRoute } from "@/_lib/routes"
 
 export default function ConfigureYourSection() {
-    const [selectedModel, setSelectedModel] = useState<(typeof MODELS)[number]>(MODELS[0])
+    const [selectedModel, setSelectedModel] = useState<VehicleModel>(MODELS[0]!)
 
     return (
         <section id="configure-your" className="flex flex-col gap-5 px-4 md:px-8 lg:px-12 py-8 md:py-10 bg-foreground">
@@ -56,8 +19,8 @@ export default function ConfigureYourSection() {
                         aria-pressed={selectedModel.id === model.id}
                         className="group p-2 flex flex-col items-center justify-center gap-2"
                     >
-                        <span>{model.name}</span>
-                        <div className={`w-full h-1 bg-white-background group-hover:bg-white-background/60 transition-fast`} />
+                        <span className="uppercase">{model.name}</span>
+                        <div className={`w-full h-1 bg-white-foreground group-hover:bg-white-foreground/60 transition-fast`} />
                     </button>
                 ))}
             </div>

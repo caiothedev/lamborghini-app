@@ -3,12 +3,34 @@
 import Link from "next/link"
 import Image from "next/image"
 import { useState, type KeyboardEvent } from "react"
+import { FAMILIES } from "@lamborghini/catalog"
+import { t } from "@/_lib/i18n"
+
+// Volta ao início ao passar do último item e vice-versa
+function wrapIndex(index: number, total: number) {
+    return (index + total) % total
+}
 
 export default function ModelsSection() {
     const [activeIndex, setActiveIndex] = useState(0)
+    const activeFamily = FAMILIES[activeIndex]!
+    const total = FAMILIES.length
+
+    const goTo = (index: number) => setActiveIndex(wrapIndex(index, total))
+
+    // As setas do teclado trocam de família quando o foco está dentro do carrossel
+    const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+        if (event.key === "ArrowLeft") {
+            event.preventDefault()
+            goTo(activeIndex - 1)
+        } else if (event.key === "ArrowRight") {
+            event.preventDefault()
+            goTo(activeIndex + 1)
+        }
+    }
 
     return (
-        <section id="models" className="flex flex-col bg-white-background text-black-text px-4 md:px-8 lg:px-12 py-8 md:py-10">
+        <section id="models" aria-labelledby="models-title" className="flex flex-col bg-white-background text-black-text px-4 md:px-8 lg:px-12 py-8 md:py-10">
             <div className="flex flex-row items-center justify-between gap-3 md:gap-5">
                 <h2 className="title-text text-4xl">Modelos</h2>
                 <Link href="/models" className="flex flex-row items-center gap-2 transition-fast">

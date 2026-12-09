@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     poweredByHeader: false,
     compress: true,
     // Pacotes internos do monorepo são publicados como TypeScript e precisam ser transpilados
-    transpilePackages: ["@lamborghini/translations", "@lamborghini/validators"],
+    transpilePackages: ["@lamborghini/catalog", "@lamborghini/translations", "@lamborghini/validators"],
     async redirects() {
         return [
             // Padrão W3C para gerenciadores de senha encontrarem a tela de troca de senha

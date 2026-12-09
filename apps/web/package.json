@@ -22,6 +22,7 @@
     "db:validate": "prisma validate"
   },
   "dependencies": {
+    "@lamborghini/catalog": "*",
     "@lamborghini/translations": "*",
     "@lamborghini/validators": "*",
     "@prisma/client": "^6.19.3",

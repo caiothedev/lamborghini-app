@@ -34,3 +34,7 @@ export function sanitizeCallbackUrl(value: string | null | undefined, fallback =
     }
     return value
 }
+
+export function configuratorRoute(slug: string) {
+    return `/configurator/${slug}`
+}

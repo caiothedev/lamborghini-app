@@ -2,7 +2,7 @@ import Link from "next/link"
 
 export default function DealerLocatorSection() {
     return (
-        <section id="dealer-locator" className="px-4 md:px-8 lg:px-12 py-8 md:py-10 bg-[url('/dealer/banner.jpg')] bg-cover bg-center bg-no-repeat">
+        <section id="dealer-locator" aria-labelledby="dealer-title" className="px-4 md:px-8 lg:px-12 py-8 md:py-10 bg-[url('/dealer/banner.jpg')] bg-cover bg-center bg-no-repeat">
             <div className="flex flex-col gap-8">
                 <h2 className="title-text text-4xl">LOCALIZAR CONCESSIONÁRIAS</h2>
                 <Link href="" className="w-fit flex flex-row items-center gap-2 font-semibold bg-white-background text-black-text hover:bg-white-foreground py-3 px-6 transition-fast cursor-pointer">
