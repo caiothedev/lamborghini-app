@@ -3,7 +3,7 @@ import { locale, t } from "@/_lib/i18n"
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: "Lamborghini — ",
+        name: "Lamborghini",
         short_name: "LAMBORGHINI",
         description: "",
         id: "/",
@@ -17,18 +17,9 @@ export default function manifest(): MetadataRoute.Manifest {
         dir: "ltr",
         categories: ["automotive", "sports", "luxury"],
         icons: [
-            {
-                src: "/icons/icon.png",
-                sizes: "256x256",
-                type: "image/png",
-                purpose: "any",
-            },
-            {
-                src: "/icons/apple-icon.png",
-                sizes: "256x256",
-                type: "image/png",
-                purpose: "maskable",
-            },
+            { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+            { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+            { src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
     }
 }

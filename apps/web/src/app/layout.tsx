@@ -49,7 +49,7 @@ export const metadata: Metadata = {
         description: "Descubra os superesportivos Lamborghini, conheça os lançamentos, explore novidades e encontre concessionárias.",
         images: [
             {
-                url: "/images/og-image.jpg",
+                url: "/og-image.jpg",
                 width: 1200,
                 height: 630,
                 alt: "Lamborghini — Superesportivos",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: "Lamborghini | Superesportivos",
         description: "Encontre modelos da Lamborghini, novos lançamentos, as últimas notícias, eventos e concessionárias ao redor do mundo.",
-        images: ["/images/og-image.jpg"],
+        images: ["/og-image.jpg"],
     },
     alternates: {
         canonical: "/",

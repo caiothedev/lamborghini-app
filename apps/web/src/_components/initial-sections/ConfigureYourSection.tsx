@@ -9,38 +9,38 @@ const MODELS = [
         id: "1",
         name: "Temerario Spyder",
         image: "temerario-spyder.webp",
-        href: "temerario-spyder"
+        href: "temerario-spyder",
     },
     {
         id: "2",
         name: "Temerario",
         image: "temerario.webp",
-        href: "temerario"
+        href: "temerario",
     },
     {
         id: "3",
         name: "Revuelto SV",
         image: "revuelto-sv.webp",
-        href: "revuelto-sv"
+        href: "revuelto-sv",
     },
     {
         id: "4",
         name: "Revuelto",
         image: "revuelto.webp",
-        href: "revuelto"
+        href: "revuelto",
     },
     {
         id: "5",
         name: "Urus SE Performante",
         image: "urus-se-performante.webp",
-        href: "urus-se-performante"
+        href: "urus-se-performante",
     },
     {
         id: "6",
         name: "Urus SE",
         image: "urus-se.webp",
-        href: "urus-se"
-    }
+        href: "urus-se",
+    },
 ] as const
 
 export default function ConfigureYourSection() {
@@ -84,6 +84,9 @@ export default function ConfigureYourSection() {
                     key={selectedModel.id}
                     src={`/models/configure-photo/${selectedModel.image}`}
                     alt={selectedModel.name}
+                    width={3240}
+                    height={1230}
+                    sizes="100vw"
                     className="absolute inset-0"
                     draggable="false"
                 />
