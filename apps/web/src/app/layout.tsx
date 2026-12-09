@@ -4,7 +4,7 @@ import localFont from "next/font/local"
 import Header from "@/_components/Header"
 import LayoutWrapper from "./LayoutWrapper"
 import Footer from "@/_components/Footer"
-import { locale, t } from "@/_lib/i18n"
+import { locale } from "@/_lib/i18n"
 import "./globals.css"
 
 const roboto = Roboto({

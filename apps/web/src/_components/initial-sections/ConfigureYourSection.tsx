@@ -14,9 +14,9 @@ export default function ConfigureYourSection() {
             <div className="flex flex-row items-center justify-center gap-3 md:gap-5">
                 {MODELS.map((model) => (
                     <button
-                        key={model.id}
+                        key={model.slug}
                         onClick={() => setSelectedModel(model)}
-                        aria-pressed={selectedModel.id === model.id}
+                        aria-pressed={selectedModel.slug === model.slug}
                         className="group p-2 flex flex-col items-center justify-center gap-2"
                     >
                         <span className="uppercase">{model.name}</span>
@@ -31,7 +31,7 @@ export default function ConfigureYourSection() {
                         <h2 className="title-text text-6xl uppercase">{selectedModel.name}</h2>
                     </div>
                     <div>
-                        <Link href={`/configurator/${selectedModel.href}`} className="w-fit flex flex-row items-center gap-2 font-semibold bg-gold text-black-text hover:bg-dark-gold py-3 px-6 transition-fast cursor-pointer">
+                        <Link href={configuratorRoute(selectedModel.slug)} className="w-fit flex flex-row items-center gap-2 font-semibold bg-gold text-black-text hover:bg-dark-gold py-3 px-6 transition-fast cursor-pointer">
                             COMEÇE A CONFIGURAR
                             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--black-text)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M10 3h6" />
@@ -44,8 +44,8 @@ export default function ConfigureYourSection() {
                     </div>
                 </div>
                 <Image
-                    key={selectedModel.id}
-                    src={`/models/configure-photo/${selectedModel.image}`}
+                    key={selectedModel.slug}
+                    src={selectedModel.images.configure}
                     alt={selectedModel.name}
                     width={3240}
                     height={1230}
