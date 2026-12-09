@@ -1,7 +1,12 @@
+"use client"
+
 import Link from "next/link"
 import Image from "next/image"
+import { useState, type KeyboardEvent } from "react"
 
 export default function ModelsSection() {
+    const [activeIndex, setActiveIndex] = useState(0)
+
     return (
         <section id="models" className="flex flex-col bg-white-background text-black-text px-4 md:px-8 lg:px-12 py-8 md:py-10">
             <div className="flex flex-row items-center justify-between gap-3 md:gap-5">

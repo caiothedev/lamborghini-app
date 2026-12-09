@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
         color: colors.whiteText,
         fontSize: 40,
         lineHeight: 40,
-        fontWeight: fonts.display,
+        fontFamily: fonts.display,
         letterSpacing: -1,
         textTransform: "uppercase",
     },
