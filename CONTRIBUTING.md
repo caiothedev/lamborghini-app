@@ -17,6 +17,7 @@ cp apps/web/.env.example apps/web/.env
 cp apps/mobile/.env.example apps/mobile/.env
 docker compose up -d
 npm run db:migrate --workspace lamborghini-web
+npm run db:seed --workspace lamborghini-web
 ```
 
 `npm install` also runs `prisma generate` for the web app.
@@ -40,6 +41,7 @@ npm run db:migrate --workspace lamborghini-web
 - Web and packages use **Vitest** (`*.test.ts` / `*.test.tsx` next to the code, or in `src/__tests__` in the web app).
 - Mobile uses **Jest** with `jest-expo` and Testing Library. Mobile tests live in `src/__tests__` or next to components, never inside `src/app` (every file there becomes a route).
 - Test descriptions are written in English and comments in Portuguese.
+- E2E tests live in `apps/web/e2e` and use **Playwright**. Run the migrations and the seed first. Locally the dev server starts on port `3100` (or reuses one already running). To install the browser: `npx playwright install chromium`.  
 
 ## Database
 

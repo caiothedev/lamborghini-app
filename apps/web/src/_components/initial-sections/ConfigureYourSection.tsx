@@ -5,6 +5,7 @@ import Image from "next/image"
 import { useState } from "react"
 import { MODELS, type VehicleModel } from "@lamborghini/catalog"
 import { configuratorRoute } from "@/_lib/routes"
+import { t } from "@/_lib/i18n"
 
 export default function ConfigureYourSection() {
     const [selectedModel, setSelectedModel] = useState<VehicleModel>(MODELS[0]!)
@@ -15,6 +16,7 @@ export default function ConfigureYourSection() {
                 {MODELS.map((model) => (
                     <button
                         key={model.slug}
+                        type="button"
                         onClick={() => setSelectedModel(model)}
                         aria-pressed={selectedModel.slug === model.slug}
                         className="group p-2 flex flex-col items-center justify-center gap-2"
@@ -27,12 +29,16 @@ export default function ConfigureYourSection() {
             <div className="relative">
                 <div className="flex flex-col gap-8 max-w-2xl">
                     <div className="flex flex-col">
-                        <span>CONFIGURE SEU</span>
-                        <h2 className="title-text text-6xl uppercase">{selectedModel.name}</h2>
+                        <span>
+                            {t("home.configure.eyebrow")}
+                        </span>
+                        <h2 className="title-text text-6xl uppercase">
+                            {selectedModel.name}
+                        </h2>
                     </div>
                     <div>
-                        <Link href={configuratorRoute(selectedModel.slug)} className="w-fit flex flex-row items-center gap-2 font-semibold bg-gold text-black-text hover:bg-dark-gold py-3 px-6 transition-fast cursor-pointer">
-                            COMEÇE A CONFIGURAR
+                        <Link href={configuratorRoute(selectedModel.slug)} className="w-fit flex flex-row items-center gap-2 font-semibold bg-gold text-black-text hover:bg-dark-gold py-3 px-6 transition-fast">
+                            {t("home.configure.cta")}
                             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--black-text)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M10 3h6" />
                                 <path d="M13 3v4" />

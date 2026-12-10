@@ -24,6 +24,7 @@ export const SECONDARY_NAVIGATION: readonly NavigationGroup[] = [
         links: [
             { href: "/home/dashboard", labelKey: "menu.customerArea.dashboard" },
             { href: "/home/garage", labelKey: "menu.customerArea.garage" },
+            { href: "/home/appointments", labelKey: "menu.customerArea.appointments" },
             { href: "/home/profile", labelKey: "menu.customerArea.profile" },
         ],
     },

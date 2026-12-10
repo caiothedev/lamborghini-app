@@ -1,7 +1,6 @@
-
 {
   "$schema": "https://turborepo.dev/schema.json",
-  "globalEnv": ["NODE_ENV", "NEXT_PUBLIC_APP_URL"],
+  "globalEnv": ["NODE_ENV", "NEXT_PUBLIC_APP_URL", "AUTH_SECRET"],
   "tasks": {
     "dev": {
       "cache": false,

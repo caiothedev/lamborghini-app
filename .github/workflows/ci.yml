@@ -127,3 +127,64 @@ jobs:
       - name: Export Android bundle
         working-directory: apps/mobile
         run: npx expo export --platform android --output-dir dist
+
+  e2e:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: lamborghini
+          POSTGRES_PASSWORD: lamborghini
+          POSTGRES_DB: lamborghini
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lamborghini"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      CI: 1
+      # Chave fixa apenas para o ambiente efêmero do CI
+      AUTH_SECRET: ci-only-auth-secret
+      NEXT_PUBLIC_APP_URL: http://localhost:3100
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        working-directory: .
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Prepare database
+        run: |
+          npx prisma migrate deploy
+          npm run db:seed
+
+      - name: Build
+        run: npm run build
+
+      - name: Run end-to-end tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+          if-no-files-found: ignore
+          retention-days: 7

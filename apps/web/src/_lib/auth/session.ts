@@ -12,6 +12,8 @@ export const publicUserSelect = {
     email: true,
     role: true,
     imageProfile: true,
+    emailVerified: true,
+    twoFactorEnabled: true,
 } as const
 
 // Grava a sessão no banco e devolve o token original, que só existe neste momento

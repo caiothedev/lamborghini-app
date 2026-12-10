@@ -1,6 +1,6 @@
 # CLAUDE.md - ᴘᴛ/ᴇɴ
 
-Todo o contexto básico para o Claude Code neste repositório. 
+Todo o contexto básico para o Claude Code neste repositório.
 As regras gerais de agentes e de design são importadas abaixo e continuam sendo a fonte da verdade; este arquivo só adiciona o que é específico para o dia a dia no código.
 
 All basic context for Claude Code in this repository.

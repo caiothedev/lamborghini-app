@@ -3,7 +3,7 @@ import { StyleSheet, Text } from "react-native"
 import { colors } from "@/_constants/theme"
 
 interface AuthFooterLinkProps {
-    question: string
+    question?: string
     label: string
     href: Href
 }
@@ -12,7 +12,7 @@ interface AuthFooterLinkProps {
 export default function AuthFooterLink({ question, label, href }: AuthFooterLinkProps) {
     return (
         <>
-            <Text style={styles.question}>{question}</Text>
+            {question ? <Text style={styles.question}>{question}</Text> : null}
             <Link href={href} replace accessibilityRole="link" style={styles.link}>
                 {label}
             </Link>

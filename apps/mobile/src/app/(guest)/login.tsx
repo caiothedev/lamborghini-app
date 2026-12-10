@@ -1,16 +1,20 @@
 import { loginSchema } from "@lamborghini/validators"
+import { Link, useRouter } from "expo-router"
 import { useState } from "react"
+import { StyleSheet } from "react-native"
 import AuthFooterLink from "@/_components/auth/AuthFooterLink"
 import AuthScreen from "@/_components/auth/AuthScreen"
 import Button from "@/_components/ui/Button"
 import FormMessage from "@/_components/ui/FormMessage"
 import TextField from "@/_components/ui/TextField"
+import { colors } from "@/_constants/theme"
 import { useAuth } from "@/_contexts/AuthContext"
 import { NO_ERRORS, issuesToErrors, requestErrorToErrors, type FormErrors } from "@/_lib/auth/form"
 import { t, translateError } from "@/_lib/i18n"
 
 export default function LoginScreen() {
     const { signIn } = useAuth()
+    const router = useRouter()
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [errors, setErrors] = useState<FormErrors>(NO_ERRORS)
@@ -28,7 +32,11 @@ export default function LoginScreen() {
         setIsPending(true)
         try {
             // Com sucesso o router troca para a área logada e esta tela é desmontada
-            await signIn(parsed.data)
+            const result = await signIn(parsed.data)
+            if (result === "two-factor") {
+                setIsPending(false)
+                router.push("/two-factor")
+            }
         } catch (error) {
             setErrors(requestErrorToErrors(error))
             setIsPending(false)
@@ -70,7 +78,20 @@ export default function LoginScreen() {
                 onSubmitEditing={handleSubmit}
                 error={translateError(errors.fieldErrors.password)}
             />
+            <Link href="/forgot-password" accessibilityRole="link" style={styles.forgot}>
+                {t("auth.login.forgotPassword")}
+            </Link>
             <Button label={t("auth.login.submit")} isLoading={isPending} onPress={handleSubmit} />
         </AuthScreen>
     )
 }
+
+const styles = StyleSheet.create({
+    forgot: {
+        alignSelf: "flex-end",
+        color: colors.whiteText,
+        opacity: 0.7,
+        fontSize: 14,
+        paddingVertical: 4,
+    },
+})

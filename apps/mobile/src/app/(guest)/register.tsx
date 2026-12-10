@@ -9,7 +9,7 @@ import { useAuth } from "@/_contexts/AuthContext"
 import { NO_ERRORS, issuesToErrors, requestErrorToErrors, type AuthField, type FormErrors } from "@/_lib/auth/form"
 import { t, translateError } from "@/_lib/i18n"
 
-type RegisterValues = Record<AuthField, string>
+type RegisterValues = Record<Exclude<AuthField, "code">, string>
 
 const EMPTY_VALUES: RegisterValues = { name: "", email: "", password: "", confirmPassword: "" }
 

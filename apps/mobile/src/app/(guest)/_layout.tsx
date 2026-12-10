@@ -16,6 +16,8 @@ export default function GuestLayout() {
             <Stack.Screen name="index" options={{ headerShown: false }} />
             <Stack.Screen name="login" />
             <Stack.Screen name="register" />
+            <Stack.Screen name="forgot-password" />
+            <Stack.Screen name="two-factor" />
         </Stack>
     )
 }

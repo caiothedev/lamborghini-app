@@ -4,7 +4,7 @@ import localFont from "next/font/local"
 import Header from "@/_components/Header"
 import LayoutWrapper from "./LayoutWrapper"
 import Footer from "@/_components/Footer"
-import { locale } from "@/_lib/i18n"
+import { locale, t } from "@/_lib/i18n"
 import "./globals.css"
 
 const roboto = Roboto({
@@ -31,10 +31,10 @@ const siteUrl = "https://lamborghini.com"
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
     title: {
-        default: "Lamborghini | Desde que tornamos isso possível!",
+        default: t("metadata.title"),
         template: "%s | Lamborghini",
     },
-    description: "Encontre modelos da Lamborghini, novos lançamentos, as últimas notícias, eventos e concessionárias ao redor do mundo.",
+    description: t("metadata.description"),
     applicationName: "Lamborghini",
     authors: [{ name: "Caio Oliveira" }],
     creator: "Caio Oliveira",
@@ -45,21 +45,21 @@ export const metadata: Metadata = {
         locale: locale.replace("-", "_"),
         url: "/",
         siteName: "Lamborghini",
-        title: "Lamborghini | Desde que tornamos isso possível!",
-        description: "Descubra os superesportivos Lamborghini, conheça os lançamentos, explore novidades e encontre concessionárias.",
+        title: t("metadata.title"),
+        description: t("metadata.openGraphDescription"),
         images: [
             {
                 url: "/og-image.jpg",
                 width: 1200,
                 height: 630,
-                alt: "Lamborghini — Superesportivos",
+                alt: t("metadata.imageAlt"),
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Lamborghini | Superesportivos",
-        description: "Encontre modelos da Lamborghini, novos lançamentos, as últimas notícias, eventos e concessionárias ao redor do mundo.",
+        title: t("metadata.twitterTitle"),
+        description: t("metadata.description"),
         images: ["/og-image.jpg"],
     },
     alternates: {
@@ -87,12 +87,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <html lang={locale} className={`${roboto.variable} ${laMacchina.variable} ${lamboType.variable} h-full antialiased`}>
+        <html
+            lang={locale}
+            className={`${roboto.variable} ${laMacchina.variable} ${lamboType.variable} h-full antialiased`}
+        >
             <body className="min-h-full flex flex-col">
                 <Header />
-                <LayoutWrapper>
-                    {children}
-                </LayoutWrapper>
+                <LayoutWrapper>{children}</LayoutWrapper>
                 <Footer />
             </body>
         </html>

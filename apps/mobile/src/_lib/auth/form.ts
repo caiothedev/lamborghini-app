@@ -1,7 +1,7 @@
 import type { TranslationKey } from "@lamborghini/translations"
 import { ApiError } from "@/_lib/api"
 
-export type AuthField = "name" | "email" | "password" | "confirmPassword"
+export type AuthField = "name" | "email" | "password" | "confirmPassword"  | "code"
 
 export interface FormErrors {
     fieldErrors: Partial<Record<AuthField, TranslationKey>>
@@ -15,7 +15,7 @@ interface ValidationIssue {
     message: string
 }
 
-const AUTH_FIELDS: readonly string[] = ["name", "email", "password", "confirmPassword"]
+const AUTH_FIELDS: readonly string[] = ["name", "email", "password", "confirmPassword", "code"]
 
 function isAuthField(value: unknown): value is AuthField {
     return typeof value === "string" && AUTH_FIELDS.includes(value)

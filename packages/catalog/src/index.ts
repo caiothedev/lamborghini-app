@@ -41,7 +41,7 @@ export const FAMILIES: readonly ModelFamily[] = FAMILY_SLUGS.map((slug) => ({
     name: slug.charAt(0).toUpperCase() + slug.slice(1),
     images: {
         wordmark: `/models/wordmark/${slug}.png`,
-        showcase: `/models/family/${slug}.png`,
+        showcase: `/models/family/${slug}.webp`,
     },
 }))
 
@@ -56,7 +56,7 @@ const MODEL_DEFINITIONS: readonly Omit<VehicleModel, "images">[] = [
 
 export const MODELS: readonly VehicleModel[] = MODEL_DEFINITIONS.map((model) => ({
     ...model,
-    images: { configure: `/models/configure/${model.slug}.png` },
+    images: { configure: `/models/configure/${model.slug}.webp` },
 }))
 
 // Modelo em destaque no topo da página inicial

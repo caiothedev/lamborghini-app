@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     return {
         name: "Lamborghini",
         short_name: "LAMBORGHINI",
-        description: "",
+        description: t("metadata.description"),
         id: "/",
         start_url: "/home",
         scope: "/",
