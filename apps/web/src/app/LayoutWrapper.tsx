@@ -10,7 +10,7 @@ export default function LayoutWrapper({
     const pathname = usePathname()
 
     return (
-        <div className={`min-h-full flex flex-col ${pathname === "/" ? "" : "pt-(--header-height)"}`}>
+        <div className={`min-h-[65vh] h-full flex flex-col ${pathname === "/" ? "" : "pt-(--header-height)"}`}>
             {children}
         </div>
     )

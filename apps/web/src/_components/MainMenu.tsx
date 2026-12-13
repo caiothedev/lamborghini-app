@@ -54,7 +54,7 @@ export default function MainMenu({ isOpen, onClose }: MainMenuProps) {
                 ref={panelRef}
                 id={MAIN_MENU_ID}
                 inert={!isOpen}
-                className={`fixed bottom-0 left-0 top-(--header-height) w-full md:max-w-md lg:max-w-xl overflow-y-auto bg-background border-r border-middleground transition-normal ${isOpen ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0"}`}
+                className={`fixed bottom-0 left-0 top-(--header-height) w-full md:max-w-md lg:max-w-xl xl:max-w-2xl overflow-y-auto bg-background border-r border-middleground transition-normal ${isOpen ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0"}`}
             >
                 <nav
                     aria-label={t("menu.label")}

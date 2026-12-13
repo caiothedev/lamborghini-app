@@ -5,7 +5,7 @@
     --foreground: #111111;
     --middleground: #171717;
     --white-background: #FFFFFF;
-    --white-foreground: #d6d6d6;
+    --white-foreground: #c2c2c2;
     --black-text: #000000;
     --white-text: #FFFFFF;
     --white-subtext: #a4a4a4;
@@ -79,6 +79,13 @@ button {
 
 .hero-gradient {
     background: radial-gradient(circle at center, transparent 15%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+.dealer-gradient-background {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.75));
+    z-index: 1;
 }
 
 .transition-fast {

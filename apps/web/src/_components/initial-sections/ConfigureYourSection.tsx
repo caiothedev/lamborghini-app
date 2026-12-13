@@ -26,7 +26,7 @@ export default function ConfigureYourSection() {
                     </button>
                 ))}
             </div>
-            <div className="relative">
+            <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12">
                 <div className="flex flex-col gap-8 max-w-2xl">
                     <div className="flex flex-col">
                         <span>
@@ -49,16 +49,17 @@ export default function ConfigureYourSection() {
                         </Link>
                     </div>
                 </div>
-                <Image
-                    key={selectedModel.slug}
-                    src={selectedModel.images.configure}
-                    alt={selectedModel.name}
-                    width={3240}
-                    height={1230}
-                    sizes="100vw"
-                    className="absolute inset-0"
-                    draggable="false"
-                />
+                <div className="relative w-full aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
+                    <Image
+                        key={selectedModel.slug}
+                        src={selectedModel.images.configure}
+                        alt={selectedModel.name}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-contain"
+                        draggable="false"
+                    />
+                </div>
             </div>
         </section>
     )

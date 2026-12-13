@@ -18,6 +18,7 @@ export type ModelSlug = (typeof MODEL_SLUGS)[number]
 export interface ModelFamily {
     slug: FamilySlug
     name: string
+    description: string
     images: {
         // Logotipo do nome da família em preto, pensado para fundos claros
         wordmark: string
@@ -30,15 +31,23 @@ export interface VehicleModel {
     slug: ModelSlug
     name: string
     family: FamilySlug
+    description: string
     images: {
         // Foto lateral em fundo transparente usada no configurador
         configure: string
     }
 }
 
+const FAMILY_DESCRIPTIONS: Record<FamilySlug, string> = {
+    revuelto: "O Revuelto é um carro esportivo híbrido que combina desempenho e eficiência.",
+    temerario: "O Temerario é um carro esportivo que oferece uma experiência de condução emocionante.",
+    urus: "O Urus é um SUV de luxo que combina poder e elegância.",
+}
+
 export const FAMILIES: readonly ModelFamily[] = FAMILY_SLUGS.map((slug) => ({
     slug,
     name: slug.charAt(0).toUpperCase() + slug.slice(1),
+    description: FAMILY_DESCRIPTIONS[slug],
     images: {
         wordmark: `/models/wordmark/${slug}.png`,
         showcase: `/models/family/${slug}.webp`,
@@ -46,12 +55,42 @@ export const FAMILIES: readonly ModelFamily[] = FAMILY_SLUGS.map((slug) => ({
 }))
 
 const MODEL_DEFINITIONS: readonly Omit<VehicleModel, "images">[] = [
-    { slug: "temerario-spyder", name: "Temerario Spyder", family: "temerario" },
-    { slug: "temerario", name: "Temerario", family: "temerario" },
-    { slug: "revuelto-sv", name: "Revuelto SV", family: "revuelto" },
-    { slug: "revuelto", name: "Revuelto", family: "revuelto" },
-    { slug: "urus-se-performante", name: "Urus SE Performante", family: "urus" },
-    { slug: "urus-se", name: "Urus SE", family: "urus" },
+    {
+        slug: "temerario-spyder",
+        name: "Temerario Spyder",
+        family: "temerario",
+        description: "",
+    },
+    {
+        slug: "temerario",
+        name: "Temerario",
+        family: "temerario",
+        description: "",
+    },
+    {
+        slug: "revuelto-sv",
+        name: "Revuelto SV",
+        family: "revuelto",
+        description: "",
+    },
+    {
+        slug: "revuelto",
+        name: "Revuelto",
+        family: "revuelto",
+        description: "",
+    },
+    {
+        slug: "urus-se-performante",
+        name: "Urus SE Performante",
+        family: "urus",
+        description: "",
+    },
+    {
+        slug: "urus-se",
+        name: "Urus SE",
+        family: "urus",
+        description: "",
+    },
 ]
 
 export const MODELS: readonly VehicleModel[] = MODEL_DEFINITIONS.map((model) => ({
